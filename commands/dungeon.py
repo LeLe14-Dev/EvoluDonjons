@@ -28,7 +28,7 @@ class DonjonCommand(commands.Cog):
             return
 
         embed = discord.Embed(
-            description=f"🏰 {interaction.user.mention} souhaite faire un donjon !",
+            description=f"🏰 {interaction.user.mention} a trouvé un donjon !",
             color=discord.Color.green())
 
         await interaction.response.send_message(content=f"{role.mention}", embed=embed)

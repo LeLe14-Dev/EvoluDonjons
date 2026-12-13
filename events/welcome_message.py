@@ -14,10 +14,12 @@ class WelcomeMessage:
         if member.bot: return
 
         channel = self.bot.get_channel(Constants.WELCOME_CHANNEL_ID)
+        dungeon_channel = self.bot.get_channel(Constants.DUNGEON_CHANNEL_ID)
 
         embed = discord.Embed(
             title=f"Bienvenue {member.display_name}",
-            description=f"Nous sommes désormais **{member.guild.member_count}** !",
+            description=(f"Nous sommes désormais **{member.guild.member_count}**."
+                         f"C'est partis pour faire des {dungeon_channel.mention}."),
             color=discord.Color.green()
         )
         embed.set_footer(text="EvoluDonjons")

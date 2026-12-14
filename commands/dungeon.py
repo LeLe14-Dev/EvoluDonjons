@@ -21,7 +21,7 @@ class DonjonCommand(commands.Cog):
 
 
     @app_commands.command(name="donjon", description="Mentionnez un rôle de donjon.")
-    async def donjon(self, interaction: discord.Interaction, role: discord.Role):
+    async def donjon(self, interaction: discord.Interaction, role: discord.Role, rush: bool):
 
         if role.id not in DonjonCommand.ROLES_AUTORISES:
             await interaction.response.send_message("❌ Ce rôle n'est pas un rôle de donjon autorisé.", ephemeral=True)
@@ -30,5 +30,11 @@ class DonjonCommand(commands.Cog):
         embed = discord.Embed(
             description=f"🏰 {interaction.user.mention} a trouvé un donjon !",
             color=discord.Color.green())
+
+        if rush:
+            embed = discord.Embed(
+                description=f"🏰 {interaction.user.mention} va faire un rush de donjon !",
+                color=discord.Color.green()
+            )
 
         await interaction.response.send_message(content=f"{role.mention}", embed=embed)

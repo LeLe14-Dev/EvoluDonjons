@@ -44,4 +44,4 @@ class DonjonCommand(commands.Cog):
 
         embed.set_footer(text="EvoluDonjons")
 
-        await interaction.response.send_message(content=f"{role.mention}", embed=embed)
+        await interaction.response.send_message(content=f"{role.mention}", embed=embed, allowed_mentions = discord.AllowedMentions(roles=True))

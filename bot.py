@@ -20,6 +20,7 @@ from events.welcome_message import WelcomeMessage
 
 # MODULES
 from modules.suggestion.suggestion import SuggestionSystem
+from modules.maj.maj_command import MajCommand
 
 class Main:
 
@@ -49,6 +50,8 @@ class Main:
         await self.bot.add_cog(WikiCommand(self.bot))
         await self.bot.add_cog(DonjonCommand(self.bot))
         await self.bot.add_cog(SetRoleCommand(self.bot))
+
+        await self.bot.add_cog(MajCommand(self.bot))
 
         RulesAutoPing(self.bot)
         WelcomeMessage(self.bot)

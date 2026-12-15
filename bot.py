@@ -20,6 +20,7 @@ from events.welcome_message import WelcomeMessage
 
 # MODULES
 from modules.suggestion.suggestion import SuggestionSystem
+from modules.suggestion.commands import SuggestionCommands
 from modules.maj.maj_command import MajCommand
 
 from modules.ticket.setup import TicketSetupCommand
@@ -60,6 +61,7 @@ class Main:
         # Modules customs
 
         SuggestionSystem(self.bot)
+        await self.bot.add_cog(SuggestionCommands(self.bot))
 
         await self.bot.add_cog(MajCommand(self.bot))
 

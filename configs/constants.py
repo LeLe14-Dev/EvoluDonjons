@@ -46,5 +46,5 @@ class Constants:
     COLOR_ERROR = discord.Color.red()
 
     # EMOJIS
-    YES_EMOJI = "<:yes:1581633745910239362>"
+    YES_EMOJI = "<:yes:1581633745910239362>" # <:oui:1379866057547976775>
     NO_EMOJI = "<:no:1581633770283339909>"

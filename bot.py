@@ -22,6 +22,9 @@ from events.welcome_message import WelcomeMessage
 from modules.suggestion.suggestion import SuggestionSystem
 from modules.maj.maj_command import MajCommand
 
+from modules.ticket.setup import TicketSetupCommand
+from modules.ticket.close_command import TicketCloseCommand
+
 class Main:
 
     def __init__(self):
@@ -51,12 +54,18 @@ class Main:
         await self.bot.add_cog(DonjonCommand(self.bot))
         await self.bot.add_cog(SetRoleCommand(self.bot))
 
-        await self.bot.add_cog(MajCommand(self.bot))
-
         RulesAutoPing(self.bot)
         WelcomeMessage(self.bot)
 
+        # Modules customs
+
         SuggestionSystem(self.bot)
+
+        await self.bot.add_cog(MajCommand(self.bot))
+
+        TicketSetupCommand(self.bot)
+        await self.bot.add_cog(TicketCloseCommand(self.bot))
+
 
         print("[BOT] Les modules ont été chargés !")
 

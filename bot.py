@@ -26,6 +26,9 @@ from modules.maj.maj_command import MajCommand
 from modules.ticket.setup import TicketSetupCommand
 from modules.ticket.close_command import TicketCloseCommand
 
+from modules.evo_status.setup import ServerStatusSetup
+from modules.evo_status.evo_command import ServerStatusCommand
+
 class Main:
 
     def __init__(self):
@@ -67,6 +70,9 @@ class Main:
 
         TicketSetupCommand(self.bot)
         await self.bot.add_cog(TicketCloseCommand(self.bot))
+
+        ServerStatusSetup(self.bot)
+        await self.bot.add_cog(ServerStatusCommand(self.bot))
 
 
         print("[BOT] Les modules ont été chargés !")

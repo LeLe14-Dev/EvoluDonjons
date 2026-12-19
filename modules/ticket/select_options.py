@@ -65,7 +65,8 @@ class TicketSelectOption(discord.ui.Select):
 
             embed = discord.Embed(
                 title=f"Ticket de {interaction.user.display_name}",
-                description=(f"- **Raison :** Demande de Grade\n\n"
+                description=(f"- **Raison :** Demande de Grade\n"
+                             f"- **Staff Concerné :** {interaction.guild.get_role(Constants.EMPEROR_ROLE_ID).mention} {interaction.guild.get_role(Constants.KING_ROLE_ID).mention}\n\n"
                              "Pour **fermer le ticket**, utilisez la commande `/close`."),
                 colour=discord.Colour.yellow()
             )
@@ -79,7 +80,8 @@ class TicketSelectOption(discord.ui.Select):
             channel = await self.create_channel(interaction.user, f"report-{interaction.user.name}", ticket_category,f"Nouveau Ticket -> {interaction.user.name} (report_player)")
             embed = discord.Embed(
                 title=f"Ticket de {interaction.user.display_name}",
-                description=(f"- **Raison :** Signaler un Utilisateur\n\n"
+                description=(f"- **Raison :** Signaler un Utilisateur\n"
+                             f"- **Staff Concerné :** {interaction.guild.get_role(Constants.EMPEROR_ROLE_ID).mention} {interaction.guild.get_role(Constants.KING_ROLE_ID).mention} {interaction.guild.get_role(Constants.LORD_ROLE_ID).mention}\n\n"
                              "Pour **fermer le ticket**, utilisez la commande `/close`."),
                 colour=discord.Colour.yellow()
             )
@@ -94,7 +96,8 @@ class TicketSelectOption(discord.ui.Select):
             channel = await self.create_channel(interaction.user, f"bug-{interaction.user.name}", ticket_category,f"Nouveau Ticket -> {interaction.user.name} (report_bug)")
             embed = discord.Embed(
                 title=f"Ticket de {interaction.user.display_name}",
-                description=(f"- **Raison :** Rapporter un Bug\n\n"
+                description=(f"- **Raison :** Rapporter un Bug\n"
+                             f"- **Staff Concerné :** {interaction.guild.get_role(Constants.EMPEROR_ROLE_ID).mention} {interaction.guild.get_role(Constants.KING_ROLE_ID).mention} {interaction.guild.get_role(Constants.LORD_ROLE_ID).mention}\n\n"
                              "Pour **fermer le ticket**, utilisez la commande `/close`."),
                 colour=discord.Colour.yellow()
             )
@@ -109,7 +112,8 @@ class TicketSelectOption(discord.ui.Select):
             channel = await self.create_channel(interaction.user, f"recrutement-{interaction.user.name}", ticket_category,f"Nouveau Ticket -> {interaction.user.name} (recruitment)")
             embed = discord.Embed(
                 title=f"Ticket de {interaction.user.display_name}",
-                description=(f"- **Raison :** Recrutement\n\n"
+                description=(f"- **Raison :** Recrutement\n"
+                             f"- **Staff Concerné :** {interaction.guild.get_role(Constants.EMPEROR_ROLE_ID).mention} {interaction.guild.get_role(Constants.KING_ROLE_ID).mention}\n\n"
                              "Pour **fermer le ticket**, utilisez la commande `/close`."),
                 colour=discord.Colour.yellow()
             )
@@ -124,7 +128,8 @@ class TicketSelectOption(discord.ui.Select):
             channel = await self.create_channel(interaction.user, f"autre-{interaction.user.name}", ticket_category,f"Nouveau Ticket -> {interaction.user.name} (other)")
             embed = discord.Embed(
                 title=f"Ticket de {interaction.user.display_name}",
-                description=(f"- **Raison :** Autre...\n\n"
+                description=(f"- **Raison :** Autre...\n"
+                             f"- **Staff Concerné :** {interaction.guild.get_role(Constants.EMPEROR_ROLE_ID).mention} {interaction.guild.get_role(Constants.KING_ROLE_ID).mention} {interaction.guild.get_role(Constants.LORD_ROLE_ID).mention}\n\n"
                              "Pour **fermer le ticket**, utilisez la commande `/close`."),
                 colour=discord.Colour.yellow()
             )
